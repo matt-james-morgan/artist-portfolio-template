@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { useScrollToSection } from "@/lib/scrollToSection";
 import { cn } from "@/lib/utils";
 import { Mail, Facebook, Instagram } from "lucide-react";
 
@@ -8,16 +9,7 @@ interface FooterProps {
 }
 
 const Footer: React.FC<FooterProps> = ({ className }) => {
-  const scrollToSection = (id: string) => {
-    if (id === "home") {
-      window.scrollTo({
-        top: 0,
-        behavior: "smooth",
-      });
-    } else {
-      document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-    }
-  };
+  const scrollToSection = useScrollToSection();
 
   return (
     <footer
@@ -66,6 +58,7 @@ const Footer: React.FC<FooterProps> = ({ className }) => {
         <div className="border-t border-gray-100 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 md:gap-0 text-center">
           <div>
             <Link
+              viewTransition
               to="/"
               className="text-xl font-serif font-medium tracking-tight"
             >

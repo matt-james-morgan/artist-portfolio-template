@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from "react";
+import { useLocation } from "react-router-dom";
+import { useScrollToSection } from "@/lib/scrollToSection";
 import { cn } from "@/lib/utils";
 
 interface HeaderProps {
@@ -13,18 +15,12 @@ const navItems = [
   { id: "contact", label: "Contact" },
 ];
 
-const scrollToSection = (id: string) => {
-  if (id === "home") {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    return;
-  }
-  // scroll-padding-top in index.css keeps the section clear of the header
-  document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-};
-
 const Header: React.FC<HeaderProps> = ({ className }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const scrollToSection = useScrollToSection();
+  // White text only works over the home page photo
+  const isSolid = useLocation().pathname !== "/" || isScrolled;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -51,8 +47,8 @@ const Header: React.FC<HeaderProps> = ({ className }) => {
     <>
       <header
         className={cn(
-          "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-          isScrolled
+          "[view-transition-name:site-header] fixed top-0 left-0 right-0 z-50 transition-all duration-300",
+          isSolid
             ? "py-2 md:py-3 bg-white/90 backdrop-blur-md border-b border-gray-200/20 shadow-sm"
             : "py-3 md:py-5 bg-transparent text-white",
           className

@@ -1,11 +1,9 @@
 import React, { useEffect } from "react";
-import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
 import Video from "@/components/Video";
 import Contact from "@/components/Contact";
 import Community from "@/components/Community";
-import Footer from "@/components/Footer";
 import Gallery from "@/components/Gallery";
 import HeadshotsGallery from "@/components/HeadshotsGallery";
 import ProductionsList from "@/components/ProductionsList";
@@ -36,8 +34,7 @@ const Index = () => {
   }, []);
 
   return (
-    <main className="relative">
-      <Header />
+    <>
       <Hero />
       <About />
       <Gallery />
@@ -47,8 +44,7 @@ const Index = () => {
       <Contact />
 
       {/* <Community /> */}
-      <Footer />
-    </main>
+    </>
   );
 };
 
